@@ -1,0 +1,180 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="design"/>
+        <attribute name="authors" value="Misheel"/>
+        <attribute name="about" value="APL121 BD2 - &#1040;&#1075;&#1072;&#1072;&#1088;&#1099;&#1085; &#1095;&#1072;&#1085;&#1072;&#1088;&#1099;&#1085; &#1084;&#1101;&#1076;&#1101;&#1101;&#1083;&#1083;&#1080;&#1081;&#1085; &#1089;&#1072;&#1085;: &#1199;&#1085;&#1076;&#1089;&#1101;&#1085; &#1094;&#1101;&#1089;, PM2.5-&#1072;&#1072;&#1088; &#1101;&#1088;&#1101;&#1084;&#1073;&#1101;&#1083;&#1101;&#1093;, &#1088;&#1077;&#1082;&#1091;&#1088;&#1089;&#1080;&#1074; ID &#1093;&#1072;&#1081;&#1083;&#1090;"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Flowgorithm-&#1076; struct &#1073;&#1072;&#1081;&#1093;&#1075;&#1199;&#1081; &#1090;&#1091;&#1083; &#1073;&#1080;&#1095;&#1083;&#1101;&#1075;&#1080;&#1081;&#1075; 3 &#1079;&#1101;&#1088;&#1101;&#1075;&#1094;&#1101;&#1101; &#1084;&#1072;&#1089;&#1089;&#1080;&#1074;&#1072;&#1072;&#1088; &#1076;&#1199;&#1088;&#1089;&#1101;&#1083;&#1089;&#1101;&#1085;: ids, districts, pms"/>
+            <declare name="ids" type="Integer" array="True" size="50"/>
+            <declare name="districts" type="String" array="True" size="50"/>
+            <declare name="pms" type="Real" array="True" size="50"/>
+            <declare name="n, nextId, choice, i, searchId, idx" type="Integer" array="False" size=""/>
+            <comment text="C &#1087;&#1088;&#1086;&#1075;&#1088;&#1072;&#1084;&#1084;&#1076; &#1101;&#1085;&#1101; &#1093;&#1101;&#1089;&#1101;&#1075; loadFromFile() - &#1092;&#1072;&#1081;&#1083;&#1072;&#1072;&#1089; &#1072;&#1095;&#1072;&#1072;&#1083;&#1072;&#1093;"/>
+            <assign variable="ids[0]" expression="1"/>
+            <assign variable="districts[0]" expression="&quot;&#1041;&#1072;&#1103;&#1085;&#1079;&#1199;&#1088;&#1093;&quot;"/>
+            <assign variable="pms[0]" expression="88.5"/>
+            <assign variable="ids[1]" expression="2"/>
+            <assign variable="districts[1]" expression="&quot;&#1057;&#1086;&#1085;&#1075;&#1080;&#1085;&#1086;&#1093;&#1072;&#1081;&#1088;&#1093;&#1072;&#1085;&quot;"/>
+            <assign variable="pms[1]" expression="142"/>
+            <assign variable="ids[2]" expression="3"/>
+            <assign variable="districts[2]" expression="&quot;&#1057;&#1199;&#1093;&#1073;&#1072;&#1072;&#1090;&#1072;&#1088;&quot;"/>
+            <assign variable="pms[2]" expression="61.2"/>
+            <assign variable="ids[3]" expression="4"/>
+            <assign variable="districts[3]" expression="&quot;&#1061;&#1072;&#1085;-&#1059;&#1091;&#1083;&quot;"/>
+            <assign variable="pms[3]" expression="45"/>
+            <assign variable="ids[4]" expression="5"/>
+            <assign variable="districts[4]" expression="&quot;&#1041;&#1072;&#1103;&#1085;&#1075;&#1086;&#1083;&quot;"/>
+            <assign variable="pms[4]" expression="97.3"/>
+            <assign variable="n" expression="5"/>
+            <assign variable="nextId" expression="6"/>
+            <do expression="choice != 0">
+                <output expression="&quot;===== &#1040;&#1043;&#1040;&#1040;&#1056;&#1067;&#1053; &#1063;&#1040;&#1053;&#1040;&#1056;&#1067;&#1053; &#1052;&#1069;&#1044;&#1069;&#1069;&#1051;&#1051;&#1048;&#1049;&#1053; &#1057;&#1040;&#1053; =====&quot;" newline="True"/>
+                <output expression="&quot;1. &#1064;&#1080;&#1085;&#1101; &#1093;&#1101;&#1084;&#1078;&#1080;&#1083;&#1090; &#1085;&#1101;&#1084;&#1101;&#1093;&quot;" newline="True"/>
+                <output expression="&quot;2. &#1041;&#1199;&#1093; &#1093;&#1101;&#1084;&#1078;&#1080;&#1083;&#1090;&#1080;&#1081;&#1075; &#1093;&#1072;&#1088;&#1072;&#1093;&quot;" newline="True"/>
+                <output expression="&quot;3. ID-&#1072;&#1072;&#1088; &#1093;&#1072;&#1081;&#1093;&quot;" newline="True"/>
+                <output expression="&quot;4. &#1061;&#1072;&#1084;&#1075;&#1080;&#1081;&#1085; &#1073;&#1086;&#1093;&#1080;&#1088; &#1257;&#1076;&#1088;&#1199;&#1199;&#1076; (PM2.5-&#1072;&#1072;&#1088; &#1101;&#1088;&#1101;&#1084;&#1073;&#1101;&#1083;&#1101;&#1093;)&quot;" newline="True"/>
+                <output expression="&quot;0. &#1061;&#1072;&#1076;&#1075;&#1072;&#1083;&#1072;&#1072;&#1076; &#1075;&#1072;&#1088;&#1072;&#1093;&quot;" newline="True"/>
+                <output expression="&quot;&#1057;&#1086;&#1085;&#1075;&#1086;&#1083;&#1090;:&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice == 1">
+                    <then>
+                        <if expression="n &lt; 50">
+                            <then>
+                                <output expression="&quot;&#1044;&#1199;&#1199;&#1088;&#1101;&#1075;:&quot;" newline="True"/>
+                                <input variable="districts[n]"/>
+                                <do expression="pms[n] &lt; 0 || pms[n] &gt; 500">
+                                    <output expression="&quot;PM2.5 (0-500):&quot;" newline="True"/>
+                                    <input variable="pms[n]"/>
+                                    <if expression="pms[n] &lt; 0 || pms[n] &gt; 500">
+                                        <then>
+                                            <output expression="&quot;&#1040;&#1083;&#1076;&#1072;&#1072;: &#1059;&#1090;&#1075;&#1072; 0-500 &#1093;&#1086;&#1086;&#1088;&#1086;&#1085;&#1076; &#1073;&#1072;&#1081;&#1093; &#1105;&#1089;&#1090;&#1086;&#1081;!&quot;" newline="True"/>
+                                        </then>
+                                        <else>
+                                        </else>
+                                    </if>
+                                </do>
+                                <assign variable="ids[n]" expression="nextId"/>
+                                <assign variable="n" expression="n + 1"/>
+                                <assign variable="nextId" expression="nextId + 1"/>
+                                <output expression="&quot;&#1053;&#1101;&#1084;&#1101;&#1075;&#1076;&#1083;&#1101;&#1101;.&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;&#1057;&#1072;&#1085; &#1076;&#1199;&#1199;&#1088;&#1089;&#1101;&#1085; &#1073;&#1072;&#1081;&#1085;&#1072;.&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else>
+                        <if expression="choice == 2">
+                            <then>
+                                <for variable="i" start="0" end="n - 1" direction="inc" step="1">
+                                    <output expression="ids[i] &amp; &quot;  &quot; &amp; districts[i] &amp; &quot;  &quot; &amp; pms[i]" newline="True"/>
+                                </for>
+                            </then>
+                            <else>
+                                <if expression="choice == 3">
+                                    <then>
+                                        <output expression="&quot;&#1061;&#1072;&#1081;&#1093; ID:&quot;" newline="True"/>
+                                        <input variable="searchId"/>
+                                        <assign variable="idx" expression="FindById(ids, n, searchId)"/>
+                                        <if expression="idx == -1">
+                                            <then>
+                                                <output expression="&quot;&#1054;&#1083;&#1076;&#1089;&#1086;&#1085;&#1075;&#1199;&#1081;.&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <output expression="ids[idx] &amp; &quot;  &quot; &amp; districts[idx] &amp; &quot;  &quot; &amp; pms[idx]" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="choice == 4">
+                                            <then>
+                                                <call expression="SortByPm(ids, districts, pms, n)"/>
+                                                <output expression="&quot;--- &#1061;&#1072;&#1084;&#1075;&#1080;&#1081;&#1085; &#1073;&#1086;&#1093;&#1080;&#1088;&#1072;&#1072;&#1089; &#1085;&#1100; &#1101;&#1088;&#1101;&#1084;&#1073;&#1101;&#1083;&#1089;&#1101;&#1085; ---&quot;" newline="True"/>
+                                                <for variable="i" start="0" end="n - 1" direction="inc" step="1">
+                                                    <output expression="(i + 1) &amp; &quot;. ID &quot; &amp; ids[i] &amp; &quot;  &quot; &amp; districts[i] &amp; &quot;  &quot; &amp; pms[i]" newline="True"/>
+                                                </for>
+                                            </then>
+                                            <else>
+                                                <if expression="choice == 0">
+                                                    <then>
+                                                        <output expression="&quot;&#1256;&#1075;&#1257;&#1075;&#1076;&#1083;&#1080;&#1081;&#1075; &#1092;&#1072;&#1081;&#1083;&#1076; &#1093;&#1072;&#1076;&#1075;&#1072;&#1083;&#1072;&#1072;&#1076; &#1075;&#1072;&#1088;&#1083;&#1072;&#1072;.&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <output expression="&quot;&#1040;&#1083;&#1076;&#1072;&#1072;: 0-4 &#1093;&#1086;&#1086;&#1088;&#1086;&#1085;&#1076; &#1089;&#1086;&#1085;&#1075;&#1086;&#1085;&#1086; &#1091;&#1091;!&quot;" newline="True"/>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </do>
+        </body>
+    </function>
+    <function name="SortByPm" type="None" variable="">
+        <parameters>
+            <parameter name="ids" type="Integer" array="True"/>
+            <parameter name="districts" type="String" array="True"/>
+            <parameter name="pms" type="Real" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <comment text="Bubble sort: PM2.5-&#1072;&#1072;&#1088; &#1073;&#1091;&#1091;&#1088;&#1072;&#1093;&#1072;&#1072;&#1088;. &#1057;&#1086;&#1083;&#1080;&#1093;&#1076;&#1086;&#1086; 3 &#1084;&#1072;&#1089;&#1089;&#1080;&#1074;&#1099;&#1075; &#1093;&#1072;&#1084;&#1090; &#1089;&#1086;&#1083;&#1080;&#1085;&#1086; (C-&#1076; swapRecords)."/>
+            <declare name="i, j, tId" type="Integer" array="False" size=""/>
+            <declare name="tPm" type="Real" array="False" size=""/>
+            <declare name="tDist" type="String" array="False" size=""/>
+            <for variable="i" start="0" end="n - 2" direction="inc" step="1">
+                <for variable="j" start="0" end="n - 2 - i" direction="inc" step="1">
+                    <if expression="pms[j] &lt; pms[j + 1]">
+                        <then>
+                            <assign variable="tPm" expression="pms[j]"/>
+                            <assign variable="pms[j]" expression="pms[j + 1]"/>
+                            <assign variable="pms[j + 1]" expression="tPm"/>
+                            <assign variable="tId" expression="ids[j]"/>
+                            <assign variable="ids[j]" expression="ids[j + 1]"/>
+                            <assign variable="ids[j + 1]" expression="tId"/>
+                            <assign variable="tDist" expression="districts[j]"/>
+                            <assign variable="districts[j]" expression="districts[j + 1]"/>
+                            <assign variable="districts[j + 1]" expression="tDist"/>
+                        </then>
+                        <else>
+                        </else>
+                    </if>
+                </for>
+            </for>
+        </body>
+    </function>
+    <function name="FindById" type="Integer" variable="result">
+        <parameters>
+            <parameter name="ids" type="Integer" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+            <parameter name="id" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <comment text="&#1056;&#1077;&#1082;&#1091;&#1088;&#1089;&#1080;&#1074; &#1093;&#1072;&#1081;&#1083;&#1090;: &#1089;&#1199;&#1199;&#1083;&#1080;&#1081;&#1085; &#1101;&#1083;&#1077;&#1084;&#1077;&#1085;&#1090;&#1080;&#1081;&#1075; &#1096;&#1072;&#1083;&#1075;&#1072;&#1072;&#1076;, &#1090;&#1072;&#1072;&#1088;&#1072;&#1093;&#1075;&#1199;&#1081; &#1073;&#1086;&#1083; n-1 &#1076;&#1101;&#1101;&#1088; &#1257;&#1257;&#1088;&#1080;&#1081;&#1075;&#1257;&#1257; &#1076;&#1091;&#1091;&#1076;&#1085;&#1072;"/>
+            <declare name="result" type="Integer" array="False" size=""/>
+            <if expression="n == 0">
+                <then>
+                    <assign variable="result" expression="-1"/>
+                </then>
+                <else>
+                    <if expression="ids[n - 1] == id">
+                        <then>
+                            <assign variable="result" expression="n - 1"/>
+                        </then>
+                        <else>
+                            <assign variable="result" expression="FindById(ids, n - 1, id)"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
